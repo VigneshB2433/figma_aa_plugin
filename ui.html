@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        font-family: "Inter", -apple-system, sans-serif;
+        background: #fff;
+        color: #000;
+      }
+
+      /* FIX: Proper flex container for the entire plugin */
+      .plugin-wrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header - always visible at top */
+      .header {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fff;
+        flex-shrink: 0;
+        min-height: 48px;
+      }
+      .back-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        margin-right: 8px;
+        font-size: 20px;
+      }
+      .back-btn:hover {
+        background: #f5f5f5;
+        border-radius: 4px;
+      }
+      .header-title {
+        font-size: 16px;
+        font-weight: 600;
+        flex: 1;
+      }
+
+      /* Breadcrumb - always visible */
+      .breadcrumb {
+        padding: 8px 16px;
+        font-size: 13px;
+        color: #666;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fafafa;
+        flex-shrink: 0;
+      }
+      .breadcrumb-link {
+        color: #0066cc;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .breadcrumb-link:hover {
+        text-decoration: underline;
+      }
+      .breadcrumb-separator {
+        margin: 0 6px;
+        color: #999;
+      }
+
+   
+      .content {
+        flex: 1;
+
+        overflow-x: hidden;
+        padding: 16px;
+        min-height: 0;
+      }
+
+      .sections-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+      .section-card {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 20px 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+        background: #fff;
+      }
+      .section-card:hover {
+        border-color: #000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .section-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+      .section-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .section-count {
+        font-size: 12px;
+        color: #666;
+        margin-top: 4px;
+      }
+
+      /* Tabs - sticky at top of content */
+      .tabs {
+        display: flex;
+        border-bottom: 2px solid #e5e5e5;
+        margin: 0 -16px 16px -16px;
+        padding: 0 16px;
+        flex-shrink: 0;
+        position: sticky;
+        top: -16px;
+        background: #fff;
+        z-index: 10;
+      }
+      .tab {
+        padding: 12px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #666;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        background: none;
+        border: none;
+      }
+      .tab:hover {
+        color: #000;
+      }
+      .tab.active {
+        color: #000;
+        border-bottom-color: #000;
+      }
+
+      /* Filters - sticky below tabs */
+      .subsection-filters {
+        display: flex;
+        gap: 8px;
+        padding: 12px 0;
+        overflow-x: auto;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 9;
+        margin: 0 -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .subsection-badge {
+        padding: 6px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 20px;
+        font-size: 13px;
+        cursor: pointer;
+        white-space: nowrap;
+        background: #fff;
+      }
+      .subsection-badge:hover {
+        border-color: #000;
+      }
+      .subsection-badge.active {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      /* Severity controls - sticky */
+      .severity-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        position: sticky;
+        top: 68px;
+        background: #fff;
+        z-index: 8;
+        margin: 0 -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .view-hide-btn {
+        padding: 6px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        background: #fff;
+        font-weight: 500;
+      }
+      .view-hide-btn:hover {
+        background: #f3f4f6;
+        border-color: #000;
+        /* test */
+      }
+
+      /* FIX: Scrollable lists - must have flex: 1 and min-height: 0 */
+      #checklist-mode,
+      #violations-mode {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+      }
+      .checklist-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    
+        flex: 1;
+        min-height: 0;
+        padding-top: 8px;
+        overflow-y: scroll;
+      }
+
+      .checklist-card {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: #fff;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .checklist-card:hover {
+        border-color: #000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .checklist-card.hidden-violation {
+        opacity: 0.5;
+      }
+      .checklist-card.highlighted {
+        border: 3px solid #3b82f6;
+        box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s;
+      }
+
+      .violation-actions {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        display: none;
+        gap: 8px;
+      }
+      .checklist-card:hover .violation-actions {
+        display: flex;
+      }
+      .action-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        background: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: all 0.2s;
+      }
+      .action-btn:hover {
+        background: #f3f4f6;
+        border-color: #000;
+      }
+      .action-btn.eye-btn.hidden {
+        opacity: 0.5;
+      }
+
+      .checklist-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        padding-right: 110px;
+      }
+      .checklist-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .tag-wcag {
+        background: #f0f0f0;
+        color: #333;
+      }
+      .tag-category {
+        background: #e6f2ff;
+        color: #0066cc;
+      }
+      .tag-section {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .checklist-description {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+      }
+      .section-info {
+        font-size: 12px;
+        color: #999;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      /* Checklist Detail Page */
+      .info-section {
+        margin-bottom: 20px;
+      }
+      .info-label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+      .info-text {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.5;
+      }
+      .examples {
+        margin-top: 24px;
+      }
+      .example-box {
+        border: 2px solid;
+        border-radius: 8px;
+        padding: 60px 20px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .example-box.incorrect {
+        border-color: #dc2626;
+        background: #fef2f2;
+      }
+      .example-box.correct {
+        border-color: #16a34a;
+        background: #f0fdf4;
+      }
+      .example-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      /* Add Violation Page */
+      .form-section {
+        margin-bottom: 20px;
+      }
+      .form-label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .form-subtext {
+        font-size: 13px;
+        color: #666;
+        margin-top: 4px;
+      }
+      .selection-box {
+        border: 2px dashed #d1d5db;
+        border-radius: 8px;
+        padding: 24px 16px;
+        text-align: center;
+        background: #f9fafb;
+      }
+      .selection-box.selected {
+        border-color: #3b82f6;
+        background: #eff6ff;
+      }
+      .selection-icon {
+        font-size: 24px;
+        margin-bottom: 8px;
+        opacity: 0.5;
+      }
+      .selection-box.selected .selection-icon {
+        opacity: 1;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      .form-textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+        background: #fff;
+        cursor: pointer;
+      }
+      .form-select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+
+      .tag.severity-critical {
+        background: #7f1d1d;
+        color: #fff;
+      }
+      .tag.severity-high {
+        background: #dc2626;
+        color: #fff;
+      }
+      .tag.severity-medium {
+        background: #eab308;
+        color: #000;
+      }
+      .tag.severity-low {
+        background: #16a34a;
+        color: #fff;
+      }
+
+      .severity-critical {
+        color: #7f1d1d;
+      }
+      .severity-high {
+        color: #dc2626;
+      }
+      .severity-medium {
+        color: #eab308;
+      }
+      .severity-low {
+        color: #16a34a;
+      }
+
+      /* Buttons */
+      .btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-primary {
+        background: #000;
+        color: #fff;
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: #1f1f1f;
+      }
+      .btn-primary:disabled {
+        background: #e5e5e5;
+        color: #9ca3af;
+        cursor: not-allowed;
+      }
+      .btn-secondary {
+        background: #fff;
+        color: #000;
+        border: 1px solid #e5e5e5;
+        margin-top: 8px;
+      }
+      .btn-secondary:hover {
+        background: #f5f5f5;
+      }
+
+      /* FIX 7: Footer - Sticky at bottom */
+      .footer {
+        padding: 16px;
+        border-top: 1px solid #e5e5e5;
+        background: #fff;
+        flex-shrink: 0;
+        position: sticky;
+        bottom: 0;
+        z-index: 100;
+        margin-top: auto;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #16a34a;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        display: none;
+      }
+      .toast.show {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+      @keyframes slideIn {
+        from {
+          top: -50px;
+          opacity: 0;
+        }
+        to {
+          top: 20px;
+          opacity: 1;
+        }
+      }
+
+      /* Confirmation Dialog */
+      .dialog-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      }
+      .dialog-overlay.show {
+        display: flex;
+      }
+      .dialog {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        max-width: 300px;
+        width: 90%;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+      .dialog-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .dialog-message {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+      .dialog-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .dialog-btn {
+        flex: 1;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .dialog-btn-cancel {
+        background: #f3f4f6;
+        border: 1px solid #d1d5db;
+        color: #000;
+      }
+      .dialog-btn-cancel:hover {
+        background: #e5e7eb;
+      }
+      .dialog-btn-confirm {
+        background: #dc2626;
+        border: none;
+        color: #fff;
+      }
+      .dialog-btn-confirm:hover {
+        background: #b91c1c;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+      }
+      .empty-state-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+        opacity: 0.5;
+      }
+      .empty-state-text {
+        font-size: 14px;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="plugin-wrapper">
+      <!-- HOME PAGE -->
+      <div id="home-page">
+        <div class="header">
+          <h1 class="header-title">Accessibility Audit</h1>
+        </div>
+        <div class="content">
+          <div id="sections-grid" class="sections-grid"></div>
+        </div>
+        <!-- FIX: Sticky footer with View All Violations button -->
+        <div class="footer">
+          <button class="btn btn-secondary" onclick="navigateToAllViolations()">
+            View All Violations
+          </button>
+        </div>
+      </div>
+
+      <!-- ALL VIOLATIONS PAGE -->
+      <div id="all-violations-page" class="hidden">
+        <div class="header">
+          <button class="back-btn" onclick="navigateToHome()">‹</button>
+          <h1 class="header-title">All Violations</h1>
+        </div>
+        <div class="breadcrumb">
+          <span class="breadcrumb-link" onclick="navigateToHome()">Home</span>
+          <span class="breadcrumb-separator">›</span>
+          <span>All Violations</span>
+        </div>
+        <div class="content">
+          <div class="subsection-filters">
+            <div
+              class="subsection-badge active"
+              onclick="filterAllViolations('all')"
+            >
+              All
+            </div>
+            <div
+              class="subsection-badge"
+              onclick="filterAllViolations('critical')"
+            >
+              Critical
+            </div>
+            <div class="subsection-badge" onclick="filterAllViolations('high')">
+              High
+            </div>
+            <div
+              class="subsection-badge"
+              onclick="filterAllViolations('medium')"
+            >
+              Medium
+            </div>
+            <div class="subsection-badge" onclick="filterAllViolations('low')">
+              Low
+            </div>
+          </div>
+          <div class="severity-controls">
+            <div></div>
+          </div>
+          <div id="all-violations-list" class="checklist-list"></div>
+        </div>
+        <!-- Sticky footer for All Violations page: View/Hide all -->
+        <div class="footer">
+          <button
+            id="toggle-all-visibility-btn"
+            class="btn btn-secondary"
+            onclick="toggleAllVisibility()"
+          >
+            View all
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION DETAIL PAGE -->
+      <div id="section-detail-page" class="hidden">
+        <div class="header">
+          <button class="back-btn" onclick="navigateToHome()">‹</button>
+          <h1 id="section-title" class="header-title"></h1>
+        </div>
+        <div class="breadcrumb">
+          <span class="breadcrumb-link" onclick="navigateToHome()">Home</span>
+          <span class="breadcrumb-separator">›</span>
+          <span id="breadcrumb-section"></span>
+        </div>
+        <div class="content">
+          <div class="tabs">
+            <button class="tab active" onclick="switchTab('checklist')">
+              Checklist
+            </button>
+            <button class="tab" onclick="switchTab('violations')">
+              Violations
+            </button>
+          </div>
+
+          <!-- CHECKLIST TAB -->
+          <div id="checklist-mode">
+            <div class="subsection-filters" id="subsection-filters"></div>
+            <div id="checklist-list" class="checklist-list"></div>
+          </div>
+
+          <!-- VIOLATIONS TAB -->
+          <div id="violations-mode" class="hidden">
+            <div class="subsection-filters">
+              <div
+                class="subsection-badge active"
+                onclick="filterViolations('all')"
+              >
+                All
+              </div>
+              <div
+                class="subsection-badge"
+                onclick="filterViolations('critical')"
+              >
+                Critical
+              </div>
+              <div class="subsection-badge" onclick="filterViolations('high')">
+                High
+              </div>
+              <div
+                class="subsection-badge"
+                onclick="filterViolations('medium')"
+              >
+                Medium
+              </div>
+              <div class="subsection-badge" onclick="filterViolations('low')">
+                Low
+              </div>
+            </div>
+            <div id="violations-list" class="checklist-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHECKLIST DETAIL PAGE -->
+      <div id="checklist-detail-page" class="hidden">
+        <div class="header">
+          <button class="back-btn" onclick="backToSection()">‹</button>
+          <h1 id="checklist-detail-title" class="header-title"></h1>
+        </div>
+        <div class="breadcrumb">
+          <span class="breadcrumb-link" onclick="navigateToHome()">Home</span>
+          <span class="breadcrumb-separator">›</span>
+          <span
+            class="breadcrumb-link"
+            id="breadcrumb-section-2"
+            onclick="backToSection()"
+          ></span>
+          <span class="breadcrumb-separator">›</span>
+          <span id="breadcrumb-checklist"></span>
+        </div>
+        <div class="content">
+          <div id="checklist-detail-content"></div>
+        </div>
+        <!-- FIX: Sticky footer with Mark Violation button -->
+        <div class="footer">
+          <button class="btn btn-primary" onclick="showAddViolationPage()">
+            Mark Violation
+          </button>
+        </div>
+      </div>
+
+      <!-- ADD/EDIT VIOLATION PAGE -->
+      <div id="add-violation-page" class="hidden">
+        <div class="header">
+          <button class="back-btn" onclick="cancelViolationForm()">‹</button>
+          <h1 id="violation-form-title" class="header-title">Add Violation</h1>
+        </div>
+        <div class="breadcrumb">
+          <span class="breadcrumb-link" onclick="navigateToHome()">Home</span>
+          <span class="breadcrumb-separator">›</span>
+          <span
+            class="breadcrumb-link"
+            id="breadcrumb-section-3"
+            onclick="backToSection()"
+          ></span>
+          <span class="breadcrumb-separator">›</span>
+          <span
+            class="breadcrumb-link"
+            id="breadcrumb-checklist-2"
+            onclick="backToChecklistDetail()"
+          ></span>
+          <span class="breadcrumb-separator">›</span>
+          <span id="breadcrumb-action">Add Violation</span>
+        </div>
+        <div class="content">
+          <div id="selection-section" class="form-section">
+            <label class="form-label">1. Select Frame to Mark</label>
+            <div id="selection-status" class="selection-box">
+              <div class="selection-icon">📐</div>
+              <div class="form-subtext">Frame not selected...</div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label">2. Severity Level</label>
+            <select id="severity" class="form-select" onchange="validateForm()">
+              <option value="">Select severity...</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label">3. Comments</label>
+            <textarea
+              id="comments"
+              class="form-input form-textarea"
+              placeholder="Describe the accessibility issue..."
+              oninput="validateForm()"
+            ></textarea>
+          </div>
+
+          <div class="form-section">
+            <label class="form-label">4. Resolution (Optional)</label>
+            <textarea
+              id="resolution"
+              class="form-input form-textarea"
+              placeholder="Describe how this issue was resolved or can be resolved..."
+              oninput="validateForm()"
+            ></textarea>
+            <div class="form-subtext">
+              📝 Add notes about the fix or recommended solution
+            </div>
+          </div>
+        </div>
+        <!-- FIX: Sticky footer with Done button -->
+        <div class="footer">
+          <button
+            id="done-btn"
+            class="btn btn-primary"
+            onclick="submitViolation()"
+            disabled
+          >
+            Done
+          </button>
+          <button class="btn btn-secondary" onclick="cancelViolationForm()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Delete confirmation dialog -->
+    <div id="dialog-overlay" class="dialog-overlay">
+      <div class="dialog">
+        <div class="dialog-title">Delete Violation?</div>
+        <div class="dialog-message">
+          This action cannot be undone. The violation and all associated frames
+          will be permanently deleted.
+        </div>
+        <div class="dialog-actions">
+          <button class="dialog-btn dialog-btn-cancel" onclick="hideDialog()">
+            Cancel
+          </button>
+          <button
+            class="dialog-btn dialog-btn-confirm"
+            onclick="confirmDelete()"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let CHECKLIST_DATA = null;
+      let currentSection = null;
+      let currentChecklist = null;
+      let currentMode = "checklist";
+      let currentSubsection = "all";
+      let currentFilter = "all";
+      let hasSelection = false;
+      let editMode = false;
+      let editingViolationId = null;
+      let allViolations = [];
+      let currentAllViolationsFilter = "all";
+      let pendingDeleteViolation = null;
+      let returnToAllViolations = false;
+
+      // Initialize
+      window.onmessage = async (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+
+        if (msg.type === "init") {
+          CHECKLIST_DATA = msg.data;
+          renderSections();
+        }
+
+        if (msg.type === "selection-changed") {
+          hasSelection = msg.hasSelection;
+          updateSelectionStatus(msg.hasSelection, msg.nodeName);
+          validateForm();
+        }
+
+        if (msg.type === "violations-loaded") {
+          renderViolations(msg.violations);
+        }
+
+        if (msg.type === "violation-created") {
+          if (msg.success) {
+            showToast("✓ Violation marked successfully");
+            if (returnToAllViolations) {
+              setTimeout(() => navigateToAllViolations(), 500);
+            } else {
+              backToChecklistDetail();
+            }
+          }
+        }
+
+        if (msg.type === "violation-deleted") {
+          if (returnToAllViolations) {
+            setTimeout(() => loadAllViolations(), 300);
+          } else {
+            loadViolationsForSection();
+          }
+        }
+
+        if (msg.type === "edit-violation-data") {
+          editMode = true;
+          editingViolationId = msg.violation.id;
+
+          document.getElementById("violation-form-title").textContent =
+            "Edit Violation";
+          document.getElementById("breadcrumb-action").textContent =
+            "Edit Violation";
+
+          document.getElementById("severity").value =
+            msg.violation.severity.toLowerCase();
+          document.getElementById("comments").value =
+            msg.violation.comments || "";
+          document.getElementById("resolution").value =
+            msg.violation.resolution || "";
+
+          document.getElementById("selection-section").style.display = "none";
+
+          validateForm();
+          showPage("add-violation-page");
+        }
+
+        if (msg.type === "violation-updated") {
+          if (msg.success) {
+            showToast("✓ Violation updated successfully");
+            if (returnToAllViolations) {
+              setTimeout(() => navigateToAllViolations(), 500);
+            } else {
+              backToChecklistDetail();
+            }
+          }
+        }
+
+        if (msg.type === "all-violations-loaded") {
+          allViolations = msg.violations;
+          renderAllViolationsList();
+        }
+
+        if (msg.type === "zoom-complete") {
+          if (msg.violationNumber) {
+            highlightViolation(msg.violationNumber);
+          }
+        }
+
+        if (msg.type === "page-changed") {
+          if (currentSection) {
+            loadViolationsForSection();
+          }
+          if (
+            document
+              .getElementById("all-violations-page")
+              .classList.contains("hidden") === false
+          ) {
+            loadAllViolations();
+          }
+        }
+      };
+
+      function showPage(pageId) {
+        document.querySelectorAll(".plugin-wrapper > div").forEach((page) => {
+          page.classList.add("hidden");
+        });
+        document.getElementById(pageId).classList.remove("hidden");
+      }
+
+      function navigateToHome() {
+        currentSection = null;
+        currentChecklist = null;
+        showPage("home-page");
+      }
+
+      function navigateToAllViolations() {
+        currentAllViolationsFilter = "all";
+        loadAllViolations();
+        showPage("all-violations-page");
+      }
+
+      function loadAllViolations() {
+        parent.postMessage(
+          { pluginMessage: { type: "load-all-violations" } },
+          "*"
+        );
+      }
+
+      function highlightViolation(violationNumber) {
+        const cards = document.querySelectorAll(
+          "#all-violations-list .checklist-card"
+        );
+        cards.forEach((card) => {
+          const titleElement = card.querySelector(".checklist-title");
+          if (
+            titleElement &&
+            titleElement.textContent.includes("#" + violationNumber + " ")
+          ) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("highlighted");
+
+            // FIX: Changed from 5000ms to 2000ms (2 seconds)
+            setTimeout(() => {
+              card.classList.remove("highlighted");
+            }, 2000);
+          }
+        });
+      }
+
+      function renderSections() {
+        const container = document.getElementById("sections-grid");
+        container.innerHTML = "";
+
+        CHECKLIST_DATA.sections.forEach((section) => {
+          const card = document.createElement("div");
+          card.className = "section-card";
+          card.innerHTML = `
+          <div class="section-icon">${section.icon}</div>
+          <div class="section-name">${section.name}</div>
+          <div class="section-count">${section.items.length} items</div>
+        `;
+          card.onclick = () => navigateToSection(section.id);
+          container.appendChild(card);
+        });
+      }
+
+      function filterAllViolations(filter) {
+        currentAllViolationsFilter = filter;
+        const badges = document.querySelectorAll(
+          "#all-violations-page .subsection-badge"
+        );
+        badges.forEach((badge) => badge.classList.remove("active"));
+        event.target.classList.add("active");
+        renderAllViolationsList();
+      }
+
+      // FIX: Render all violations list with proper event handlers using data attributes
+      function renderAllViolationsList() {
+        const container = document.getElementById("all-violations-list");
+        container.innerHTML = "";
+
+        let filteredViolations = allViolations;
+        if (currentAllViolationsFilter !== "all") {
+          filteredViolations = allViolations.filter(
+            (v) => v.severity.toLowerCase() === currentAllViolationsFilter
+          );
+        }
+
+        if (filteredViolations.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">No violations marked yet</div></div>';
+          return;
+        }
+
+        filteredViolations.forEach((violation) => {
+          const card = document.createElement("div");
+          card.className = "checklist-card";
+          if (violation.visible === false) {
+            card.classList.add("hidden-violation");
+          }
+
+          const severityClass = "severity-" + violation.severity.toLowerCase();
+          const severityTag =
+            '<span class="tag tag-wcag ' +
+            severityClass +
+            '">' +
+            violation.severity.toUpperCase() +
+            "</span>";
+
+          // FIX 5: Add subsection badge
+          const subsectionTag = violation.subsection
+            ? '<span class="tag tag-category">🏷️ ' +
+              violation.subsection +
+              "</span>"
+            : "";
+
+          const sectionTag =
+            '<span class="tag tag-section">' +
+            violation.sectionIcon +
+            " " +
+            violation.sectionName +
+            "</span>";
+
+          const eyeIcon = violation.visible === false ? "👁️‍🗨️" : "👁️";
+          const eyeClass =
+            violation.visible === false ? "eye-btn hidden" : "eye-btn";
+
+          // FIX 6: Add resolution section only if it exists
+          const resolutionSection =
+            violation.resolution && violation.resolution.trim()
+              ? '<div class="checklist-description" style="margin-top: 8px; border-left: 3px solid #3b82f6; padding-left: 12px;"><strong>📝 Resolution:</strong> ' +
+                violation.resolution +
+                "</div>"
+              : "";
+
+          // Create action buttons container
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "violation-actions";
+
+          // Eye button
+          const eyeBtn = document.createElement("button");
+          eyeBtn.className = "action-btn " + eyeClass;
+          eyeBtn.title = "Toggle Visibility";
+          eyeBtn.textContent = eyeIcon;
+          eyeBtn.onclick = (e) => {
+            e.stopPropagation();
+            toggleViolationVisibilityFromAll(
+              violation.sectionId,
+              violation.id,
+              violation.number
+            );
+          };
+          actionsDiv.appendChild(eyeBtn);
+
+          // Edit button
+          const editBtn = document.createElement("button");
+          editBtn.className = "action-btn";
+          editBtn.title = "Edit";
+          editBtn.textContent = "✏️";
+          editBtn.onclick = (e) => {
+            e.stopPropagation();
+            editViolationFromAll(violation.sectionId, violation.id);
+          };
+          actionsDiv.appendChild(editBtn);
+
+          // Delete button
+          const deleteBtn = document.createElement("button");
+          deleteBtn.className = "action-btn";
+          deleteBtn.title = "Delete";
+          deleteBtn.textContent = "🗑️";
+          deleteBtn.onclick = (e) => {
+            e.stopPropagation();
+            showDeleteDialogFromAll(
+              violation.sectionId,
+              violation.id,
+              violation.number
+            );
+          };
+          actionsDiv.appendChild(deleteBtn);
+
+          card.appendChild(actionsDiv);
+
+          // Add content
+          const contentDiv = document.createElement("div");
+          contentDiv.innerHTML =
+            '<div class="checklist-title">#' +
+            violation.number +
+            " " +
+            violation.checklistTitle +
+            "</div>" +
+            '<div class="checklist-tags">' +
+            severityTag +
+            subsectionTag +
+            sectionTag +
+            "</div>" +
+            '<div class="checklist-description">' +
+            violation.comments +
+            "</div>" +
+            resolutionSection;
+          card.appendChild(contentDiv);
+
+          card.onclick = () => zoomToViolation(violation.number);
+          container.appendChild(card);
+        });
+
+        updateToggleAllButton();
+      }
+
+      function updateToggleAllButton() {
+        const button = document.getElementById("toggle-all-visibility-btn");
+        if (!button) return;
+
+        let filteredViolations = allViolations;
+        if (currentAllViolationsFilter !== "all") {
+          filteredViolations = allViolations.filter(
+            (v) => v.severity.toLowerCase() === currentAllViolationsFilter
+          );
+        }
+
+        if (filteredViolations.length === 0) {
+          button.style.display = "none";
+          return;
+        }
+
+        button.style.display = "block";
+        const allVisible = filteredViolations.every((v) => v.visible !== false);
+        button.textContent = allVisible ? "Hide all" : "View all";
+      }
+
+      function toggleAllVisibility() {
+        let filteredViolations = allViolations;
+        if (currentAllViolationsFilter !== "all") {
+          filteredViolations = allViolations.filter(
+            (v) => v.severity.toLowerCase() === currentAllViolationsFilter
+          );
+        }
+
+        if (filteredViolations.length === 0) return;
+
+        const allVisible = filteredViolations.every((v) => v.visible !== false);
+
+        filteredViolations.forEach((violation) => {
+          if ((violation.visible !== false) === allVisible) {
+            parent.postMessage(
+              {
+                pluginMessage: {
+                  type: "toggle-violation-visibility",
+                  sectionId: violation.sectionId,
+                  violationId: violation.id,
+                  violationNumber: violation.number,
+                },
+              },
+              "*"
+            );
+          }
+        });
+
+        setTimeout(() => {
+          loadAllViolations();
+        }, 500);
+      }
+
+      function toggleViolationVisibilityFromAll(
+        sectionId,
+        violationId,
+        violationNumber
+      ) {
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "toggle-violation-visibility",
+              sectionId: sectionId,
+              violationId: violationId,
+              violationNumber: violationNumber,
+            },
+          },
+          "*"
+        );
+
+        setTimeout(() => {
+          loadAllViolations();
+        }, 300);
+      }
+
+      function editViolationFromAll(sectionId, violationId) {
+        returnToAllViolations = true;
+        currentSection = CHECKLIST_DATA.sections.find(
+          (s) => s.id === sectionId
+        );
+
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "edit-violation",
+              sectionId: sectionId,
+              violationId: violationId,
+            },
+          },
+          "*"
+        );
+      }
+
+      function showDeleteDialogFromAll(
+        sectionId,
+        violationId,
+        violationNumber
+      ) {
+        returnToAllViolations = true;
+        pendingDeleteViolation = {
+          sectionId: sectionId,
+          id: violationId,
+          number: violationNumber,
+        };
+        document.getElementById("dialog-overlay").classList.add("show");
+      }
+
+      function navigateToSection(sectionId) {
+        currentSection = CHECKLIST_DATA.sections.find(
+          (s) => s.id === sectionId
+        );
+        if (!currentSection) return;
+
+        document.getElementById("section-title").textContent =
+          currentSection.name;
+        document.getElementById("breadcrumb-section").textContent =
+          currentSection.name;
+
+        currentMode = "checklist";
+        currentSubsection = "all";
+        renderSubsectionFilters();
+        renderChecklistCards();
+
+        showPage("section-detail-page");
+      }
+
+      function switchTab(mode) {
+        currentMode = mode;
+        const tabs = document.querySelectorAll(".tab");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        event.target.classList.add("active");
+
+        if (mode === "checklist") {
+          document.getElementById("checklist-mode").classList.remove("hidden");
+          document.getElementById("violations-mode").classList.add("hidden");
+        } else {
+          document.getElementById("checklist-mode").classList.add("hidden");
+          document.getElementById("violations-mode").classList.remove("hidden");
+          loadViolationsForSection();
+        }
+      }
+
+      function navigateToChecklistDetail(itemId) {
+        currentChecklist = currentSection.items.find(
+          (item) => item.id === itemId
+        );
+        if (!currentChecklist) return;
+
+        document.getElementById("checklist-detail-title").textContent =
+          currentChecklist.title;
+        document.getElementById("breadcrumb-section-2").textContent =
+          currentSection.name;
+        document.getElementById("breadcrumb-checklist").textContent =
+          currentChecklist.title;
+
+        renderChecklistDetail();
+        showPage("checklist-detail-page");
+      }
+
+      function backToSection() {
+        document.getElementById("section-title").textContent =
+          currentSection.name;
+        showPage("section-detail-page");
+      }
+
+      function backToChecklistDetail() {
+        document.getElementById("selection-section").style.display = "block";
+        showPage("checklist-detail-page");
+      }
+
+      function showAddViolationPage() {
+        editMode = false;
+        editingViolationId = null;
+        returnToAllViolations = false;
+
+        document.getElementById("violation-form-title").textContent =
+          "Add Violation";
+        document.getElementById("breadcrumb-action").textContent =
+          "Add Violation";
+        document.getElementById("breadcrumb-section-3").textContent =
+          currentSection.name;
+        document.getElementById("breadcrumb-checklist-2").textContent =
+          currentChecklist.title;
+
+        resetForm();
+        showPage("add-violation-page");
+
+        parent.postMessage({ pluginMessage: { type: "check-selection" } }, "*");
+      }
+
+      function cancelViolationForm() {
+        if (returnToAllViolations) {
+          navigateToAllViolations();
+        } else {
+          backToChecklistDetail();
+        }
+      }
+
+      function renderSubsectionFilters() {
+        const container = document.getElementById("subsection-filters");
+        container.innerHTML = "";
+        const allBadge = document.createElement("div");
+        allBadge.className = "subsection-badge active";
+        allBadge.textContent = "All";
+        allBadge.onclick = () => filterSubsection("all");
+        container.appendChild(allBadge);
+        currentSection.subsections.forEach((subsection) => {
+          const badge = document.createElement("div");
+          badge.className = "subsection-badge";
+          badge.textContent = subsection;
+          badge.onclick = () => filterSubsection(subsection);
+          container.appendChild(badge);
+        });
+      }
+
+      function filterSubsection(subsection) {
+        currentSubsection = subsection;
+        const badges = document.querySelectorAll(
+          "#subsection-filters .subsection-badge"
+        );
+        badges.forEach((badge) => badge.classList.remove("active"));
+        event.target.classList.add("active");
+        renderChecklistCards();
+      }
+
+      function renderChecklistCards() {
+        const container = document.getElementById("checklist-list");
+        container.innerHTML = "";
+
+        let items = currentSection.items;
+        if (currentSubsection !== "all") {
+          items = items.filter((item) => item.subsection === currentSubsection);
+        }
+
+        items.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "checklist-card";
+          card.innerHTML = `
+          <div class="checklist-title">${item.title}</div>
+          <div class="checklist-tags">
+            <span class="tag tag-wcag">${item.wcagCode}</span>
+            ${
+              item.subsection
+                ? '<span class="tag tag-category">🏷️ ' +
+                  item.subsection +
+                  "</span>"
+                : ""
+            }
+          </div>
+          <div class="checklist-description">${item.description}</div>
+        `;
+          card.onclick = () => navigateToChecklistDetail(item.id);
+          container.appendChild(card);
+        });
+      }
+
+      function renderChecklistDetail() {
+        const container = document.getElementById("checklist-detail-content");
+        container.innerHTML = `
+        <div class="info-section">
+          <div class="info-label">🎯 Goal</div>
+          <div class="info-text">${currentChecklist.goal}</div>
+        </div>
+        <div class="info-section">
+          <div class="info-label">✅ What to Do</div>
+          <div class="info-text">${currentChecklist.whatToDo}</div>
+        </div>
+        <div class="info-section">
+          <div class="info-label">💡 Why Important</div>
+          <div class="info-text">${currentChecklist.whyImportant}</div>
+        </div>
+        <div class="info-section">
+          <div class="info-label">📋 WCAG Reference</div>
+          <div class="info-text">${currentChecklist.wcagCode}</div>
+        </div>
+        ${
+          currentChecklist.subsection
+            ? '<div class="info-section"><div class="info-label">🏷️ Subsection</div><div class="info-text">' +
+              currentChecklist.subsection +
+              "</div></div>"
+            : ""
+        }
+      `;
+      }
+
+      function loadViolationsForSection() {
+        if (!currentSection) return;
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "load-violations",
+              sectionId: currentSection.id,
+            },
+          },
+          "*"
+        );
+      }
+
+      function filterViolations(severity) {
+        currentFilter = severity;
+        const badges = document.querySelectorAll(
+          "#violations-mode .subsection-badge"
+        );
+        badges.forEach((badge) => badge.classList.remove("active"));
+        event.target.classList.add("active");
+        loadViolationsForSection();
+      }
+
+      // FIX: Render violations with proper event handlers
+      function renderViolations(violations) {
+        const container = document.getElementById("violations-list");
+        container.innerHTML = "";
+
+        let filteredViolations = violations;
+        if (currentFilter !== "all") {
+          filteredViolations = violations.filter(
+            (v) => v.severity.toLowerCase() === currentFilter
+          );
+        }
+
+        if (filteredViolations.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">No violations marked yet</div></div>';
+          return;
+        }
+
+        filteredViolations.forEach((violation) => {
+          const card = document.createElement("div");
+          card.className = "checklist-card";
+          if (violation.visible === false) {
+            card.classList.add("hidden-violation");
+          }
+
+          const severityClass = "severity-" + violation.severity.toLowerCase();
+          const severityTag =
+            '<span class="tag tag-wcag ' +
+            severityClass +
+            '">' +
+            violation.severity.toUpperCase() +
+            "</span>";
+
+          // FIX 5: Add subsection badge
+          const subsectionTag = violation.subsection
+            ? '<span class="tag tag-category">🏷️ ' +
+              violation.subsection +
+              "</span>"
+            : "";
+
+          const eyeIcon = violation.visible === false ? "👁️‍🗨️" : "👁️";
+          const eyeClass =
+            violation.visible === false ? "eye-btn hidden" : "eye-btn";
+
+          // FIX 6: Add resolution section only if it exists
+          const resolutionSection =
+            violation.resolution && violation.resolution.trim()
+              ? '<div class="checklist-description" style="margin-top: 8px; border-left: 3px solid #3b82f6; padding-left: 12px;"><strong>📝 Resolution:</strong> ' +
+                violation.resolution +
+                "</div>"
+              : "";
+
+          // Create action buttons container
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "violation-actions";
+
+          // Eye button
+          const eyeBtn = document.createElement("button");
+          eyeBtn.className = "action-btn " + eyeClass;
+          eyeBtn.title = "Toggle Visibility";
+          eyeBtn.textContent = eyeIcon;
+          eyeBtn.onclick = (e) => {
+            e.stopPropagation();
+            toggleViolationVisibility(violation.id, violation.number);
+          };
+          actionsDiv.appendChild(eyeBtn);
+
+          // Edit button
+          const editBtn = document.createElement("button");
+          editBtn.className = "action-btn";
+          editBtn.title = "Edit";
+          editBtn.textContent = "✏️";
+          editBtn.onclick = (e) => {
+            e.stopPropagation();
+            editViolation(violation.id);
+          };
+          actionsDiv.appendChild(editBtn);
+
+          // Delete button
+          const deleteBtn = document.createElement("button");
+          deleteBtn.className = "action-btn";
+          deleteBtn.title = "Delete";
+          deleteBtn.textContent = "🗑️";
+          deleteBtn.onclick = (e) => {
+            e.stopPropagation();
+            showDeleteDialog(violation.id, violation.number);
+          };
+          actionsDiv.appendChild(deleteBtn);
+
+          card.appendChild(actionsDiv);
+
+          // Add content
+          const contentDiv = document.createElement("div");
+          contentDiv.innerHTML =
+            '<div class="checklist-title">#' +
+            violation.number +
+            " " +
+            violation.checklistTitle +
+            "</div>" +
+            '<div class="checklist-tags">' +
+            severityTag +
+            subsectionTag +
+            "</div>" +
+            '<div class="checklist-description">' +
+            violation.comments +
+            "</div>" +
+            resolutionSection;
+          card.appendChild(contentDiv);
+
+          card.onclick = () => zoomToViolation(violation.number);
+          container.appendChild(card);
+        });
+      }
+
+      function toggleViolationVisibility(violationId, violationNumber) {
+        if (!currentSection) return;
+
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "toggle-violation-visibility",
+              sectionId: currentSection.id,
+              violationId: violationId,
+              violationNumber: violationNumber,
+            },
+          },
+          "*"
+        );
+      }
+
+      function showDeleteDialog(violationId, violationNumber) {
+        returnToAllViolations = false;
+        pendingDeleteViolation = {
+          sectionId: currentSection.id,
+          id: violationId,
+          number: violationNumber,
+        };
+        document.getElementById("dialog-overlay").classList.add("show");
+      }
+
+      function hideDialog() {
+        document.getElementById("dialog-overlay").classList.remove("show");
+        pendingDeleteViolation = null;
+      }
+
+      function confirmDelete() {
+        if (!pendingDeleteViolation) return;
+
+        const sectionId =
+          pendingDeleteViolation.sectionId ||
+          (currentSection ? currentSection.id : null);
+        if (!sectionId) return;
+
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "delete-violation",
+              sectionId: sectionId,
+              violationId: pendingDeleteViolation.id,
+              violationNumber: pendingDeleteViolation.number,
+            },
+          },
+          "*"
+        );
+
+        hideDialog();
+      }
+
+      function editViolation(violationId) {
+        if (!currentSection) return;
+
+        returnToAllViolations = false;
+
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "edit-violation",
+              sectionId: currentSection.id,
+              violationId: violationId,
+            },
+          },
+          "*"
+        );
+      }
+
+      function zoomToViolation(violationNumber) {
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: "zoom-to-violation",
+              violationNumber: violationNumber,
+            },
+          },
+          "*"
+        );
+      }
+
+      function updateSelectionStatus(selected, nodeName) {
+        const statusBox = document.getElementById("selection-status");
+        if (selected) {
+          statusBox.classList.add("selected");
+          statusBox.innerHTML =
+            '<div class="selection-icon">✓</div><div class="form-subtext">Frame selected: ' +
+            (nodeName || "Unnamed") +
+            "</div>";
+        } else {
+          statusBox.classList.remove("selected");
+          statusBox.innerHTML =
+            '<div class="selection-icon">📐</div><div class="form-subtext">Frame not selected...</div>';
+        }
+      }
+
+      function validateForm() {
+        const severity = document.getElementById("severity").value;
+        const comments = document.getElementById("comments").value.trim();
+        const doneBtn = document.getElementById("done-btn");
+
+        const isValid = editMode
+          ? severity && comments
+          : hasSelection && severity && comments;
+
+        doneBtn.disabled = !isValid;
+      }
+
+      function resetForm() {
+        document.getElementById("severity").value = "";
+        document.getElementById("comments").value = "";
+        document.getElementById("resolution").value = "";
+        hasSelection = false;
+        updateSelectionStatus(false, null);
+        validateForm();
+      }
+
+      function submitViolation() {
+        const severity = document.getElementById("severity").value;
+        const comments = document.getElementById("comments").value.trim();
+        const resolution = document.getElementById("resolution").value.trim();
+
+        if (!severity || !comments) return;
+
+        if (editMode && editingViolationId) {
+          parent.postMessage(
+            {
+              pluginMessage: {
+                type: "update-violation",
+                sectionId: currentSection.id,
+                data: {
+                  violationId: editingViolationId,
+                  severity,
+                  comments,
+                  resolution,
+                },
+              },
+            },
+            "*"
+          );
+        } else {
+          if (!hasSelection) return;
+
+          parent.postMessage(
+            {
+              pluginMessage: {
+                type: "create-violation",
+                data: {
+                  sectionId: currentSection.id,
+                  sectionName: currentSection.name,
+                  checklistTitle: currentChecklist.title,
+                  subsection: currentChecklist.subsection,
+                  comments,
+                  resolution,
+                  severity,
+                },
+              },
+            },
+            "*"
+          );
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

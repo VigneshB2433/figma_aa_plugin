@@ -1,0 +1,830 @@
+{
+  "sections": [
+    {
+      "id": "general",
+      "name": "General",
+      "icon": "⚙️",
+      "subsections": ["Layout", "Color", "Typography", "Spacing"],
+      "items": [
+        {
+          "id": "gen-001",
+          "title": "Color Contrast",
+          "wcagCode": "WCAG 2.1 - 1.4.3",
+          "tags": ["Comprehension", "Visual"],
+          "description": "Text must have sufficient contrast against its background.",
+          "goal": "Users can read text easily regardless of visual ability",
+          "whatToDo": "Ensure minimum 4.5:1 contrast ratio for normal text and 3:1 for large text",
+          "whyImportant": "Helps users with low vision, color blindness, or viewing in bright sunlight",
+          "subsection": "Color"
+        },
+        {
+          "id": "gen-002",
+          "title": "Focus Indicators",
+          "wcagCode": "WCAG 2.1 - 2.4.7",
+          "tags": ["Navigation", "Keyboard"],
+          "description": "Interactive elements must have visible focus indicators.",
+          "goal": "Keyboard users know which element currently has focus",
+          "whatToDo": "Provide clear visual indication when elements receive keyboard focus",
+          "whyImportant": "Essential for keyboard-only users to navigate the interface",
+          "subsection": "Layout"
+        },
+        {
+          "id": "gen-003",
+          "title": "Touch Target Size",
+          "wcagCode": "WCAG 2.1 - 2.5.5",
+          "tags": ["Mobile", "Motor"],
+          "description": "Interactive elements must be large enough to tap easily.",
+          "goal": "Users can accurately select interactive elements",
+          "whatToDo": "Ensure touch targets are at least 44x44 pixels",
+          "whyImportant": "Helps users with motor impairments or using mobile devices",
+          "subsection": "Layout"
+        },
+        {
+          "id": "gen-004",
+          "title": "Consistent Navigation",
+          "wcagCode": "WCAG 2.1 - 3.2.3",
+          "tags": ["Navigation", "Predictability"],
+          "description": "Navigation elements should appear in the same location across pages.",
+          "goal": "Users can predict where navigation will be",
+          "whatToDo": "Keep navigation menus in consistent positions",
+          "whyImportant": "Reduces cognitive load for all users",
+          "subsection": "Layout"
+        },
+        {
+          "id": "gen-005",
+          "title": "Text Resize",
+          "wcagCode": "WCAG 2.1 - 1.4.4",
+          "tags": ["Visual", "Responsive"],
+          "description": "Text should be resizable up to 200% without loss of functionality.",
+          "goal": "Users with low vision can enlarge text",
+          "whatToDo": "Use relative units and ensure layouts adapt to text size changes",
+          "whyImportant": "Critical for users who need larger text to read comfortably",
+          "subsection": "Typography"
+        },
+        {
+          "id": "gen-006",
+          "title": "Color Not Sole Indicator",
+          "wcagCode": "WCAG 2.1 - 1.4.1",
+          "tags": ["Visual", "Color"],
+          "description": "Information should not be conveyed by color alone.",
+          "goal": "Color blind users can understand all information",
+          "whatToDo": "Use patterns, icons, or text labels in addition to color",
+          "whyImportant": "Essential for users with color vision deficiencies",
+          "subsection": "Color"
+        },
+        {
+          "id": "gen-007",
+          "title": "Visual Hierarchy",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Structure", "Comprehension"],
+          "description": "Content should have clear visual hierarchy.",
+          "goal": "Users understand content structure and relationships",
+          "whatToDo": "Use headings, spacing, and sizing to create clear hierarchy",
+          "whyImportant": "Helps all users scan and understand content quickly",
+          "subsection": "Typography"
+        },
+        {
+          "id": "gen-008",
+          "title": "Consistent Identification",
+          "wcagCode": "WCAG 2.1 - 3.2.4",
+          "tags": ["Predictability", "Icons"],
+          "description": "Components with same functionality should be identified consistently.",
+          "goal": "Users can predict what controls will do",
+          "whatToDo": "Use same icons and labels for similar functions",
+          "whyImportant": "Reduces learning curve and prevents errors",
+          "subsection": "Layout"
+        },
+        {
+          "id": "gen-009",
+          "title": "White Space Usage",
+          "wcagCode": "WCAG 2.1 - 1.4.8",
+          "tags": ["Visual", "Readability"],
+          "description": "Adequate spacing between elements improves readability.",
+          "goal": "Content is easy to read and visually comfortable",
+          "whatToDo": "Provide sufficient padding and margins between elements",
+          "whyImportant": "Improves readability for users with cognitive disabilities",
+          "subsection": "Spacing"
+        },
+        {
+          "id": "gen-010",
+          "title": "Link Purpose",
+          "wcagCode": "WCAG 2.1 - 2.4.4",
+          "tags": ["Navigation", "Clarity"],
+          "description": "The purpose of each link should be clear from the link text.",
+          "goal": "Users understand where links will take them",
+          "whatToDo": "Use descriptive link text instead of 'click here' or 'read more'",
+          "whyImportant": "Helps screen reader users who navigate by links",
+          "subsection": "Typography"
+        }
+      ]
+    },
+    {
+      "id": "informational_content",
+      "name": "Informational Content",
+      "icon": "📄",
+      "subsections": ["Images", "Videos", "Audio", "Text"],
+      "items": [
+        {
+          "id": "info-001",
+          "title": "Alternative Text for Images",
+          "wcagCode": "WCAG 2.1 - 1.1.1",
+          "tags": ["Images", "Screen Reader"],
+          "description": "All images must have appropriate alternative text.",
+          "goal": "Screen reader users understand image content",
+          "whatToDo": "Provide descriptive alt text that conveys the same information",
+          "whyImportant": "Essential for blind users to access visual information",
+          "subsection": "Images"
+        },
+        {
+          "id": "info-002",
+          "title": "Video Captions",
+          "wcagCode": "WCAG 2.1 - 1.2.2",
+          "tags": ["Video", "Hearing"],
+          "description": "Videos must have synchronized captions.",
+          "goal": "Deaf users can access video content",
+          "whatToDo": "Provide accurate captions for all speech and important sounds",
+          "whyImportant": "Makes video content accessible to deaf and hard of hearing users",
+          "subsection": "Videos"
+        },
+        {
+          "id": "info-003",
+          "title": "Audio Transcripts",
+          "wcagCode": "WCAG 2.1 - 1.2.1",
+          "tags": ["Audio", "Hearing"],
+          "description": "Audio-only content must have text transcripts.",
+          "goal": "Users who cannot hear can access audio information",
+          "whatToDo": "Provide complete text transcripts of audio content",
+          "whyImportant": "Ensures deaf users can access audio-only information",
+          "subsection": "Audio"
+        },
+        {
+          "id": "info-004",
+          "title": "Heading Structure",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Structure", "Screen Reader"],
+          "description": "Content must have proper heading hierarchy.",
+          "goal": "Screen reader users can navigate by headings",
+          "whatToDo": "Use h1-h6 tags in proper order without skipping levels",
+          "whyImportant": "Primary navigation method for screen reader users",
+          "subsection": "Text"
+        },
+        {
+          "id": "info-005",
+          "title": "Decorative Images",
+          "wcagCode": "WCAG 2.1 - 1.1.1",
+          "tags": ["Images", "Screen Reader"],
+          "description": "Decorative images should be hidden from screen readers.",
+          "goal": "Screen readers skip non-essential decorative content",
+          "whatToDo": "Use empty alt text or CSS backgrounds for decorative images",
+          "whyImportant": "Prevents screen reader clutter and confusion",
+          "subsection": "Images"
+        },
+        {
+          "id": "info-006",
+          "title": "Audio Description",
+          "wcagCode": "WCAG 2.1 - 1.2.5",
+          "tags": ["Video", "Visual"],
+          "description": "Videos should have audio descriptions of visual content.",
+          "goal": "Blind users understand visual-only information in videos",
+          "whatToDo": "Provide narration of important visual elements",
+          "whyImportant": "Makes visual video content accessible to blind users",
+          "subsection": "Videos"
+        },
+        {
+          "id": "info-007",
+          "title": "Complex Image Descriptions",
+          "wcagCode": "WCAG 2.1 - 1.1.1",
+          "tags": ["Images", "Charts"],
+          "description": "Complex images need detailed descriptions.",
+          "goal": "Users understand complex visual information",
+          "whatToDo": "Provide long descriptions for charts, graphs, and diagrams",
+          "whyImportant": "Ensures complex visual data is accessible",
+          "subsection": "Images"
+        },
+        {
+          "id": "info-008",
+          "title": "Reading Order",
+          "wcagCode": "WCAG 2.1 - 1.3.2",
+          "tags": ["Structure", "Screen Reader"],
+          "description": "Content reading order must be logical.",
+          "goal": "Screen readers present content in correct sequence",
+          "whatToDo": "Ensure DOM order matches visual presentation order",
+          "whyImportant": "Critical for screen reader comprehension",
+          "subsection": "Text"
+        },
+        {
+          "id": "info-009",
+          "title": "Text Spacing",
+          "wcagCode": "WCAG 2.1 - 1.4.12",
+          "tags": ["Text", "Readability"],
+          "description": "Text should remain readable when spacing is adjusted.",
+          "goal": "Users with dyslexia can adjust spacing for better readability",
+          "whatToDo": "Support increased line height, paragraph spacing, and letter spacing",
+          "whyImportant": "Helps users with reading disabilities",
+          "subsection": "Text"
+        },
+        {
+          "id": "info-010",
+          "title": "Auto-playing Media",
+          "wcagCode": "WCAG 2.1 - 1.4.2",
+          "tags": ["Audio", "Video"],
+          "description": "Media should not auto-play with sound.",
+          "goal": "Users control when audio/video plays",
+          "whatToDo": "Provide controls to pause/stop auto-playing media",
+          "whyImportant": "Prevents interference with screen readers and user control",
+          "subsection": "Videos"
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "name": "Navigation",
+      "icon": "🧭",
+      "subsections": ["Menus", "Links", "Breadcrumbs", "Search"],
+      "items": [
+        {
+          "id": "nav-001",
+          "title": "Current Location Indicator",
+          "wcagCode": "WCAG 2.1 - 2.4.8",
+          "tags": ["Comprehension", "Orientation"],
+          "description": "Information about the user's location within a set of web pages is available.",
+          "goal": "Users know where they are in a set of pages",
+          "whatToDo": "Use breadcrumbs, site maps, or other indicators to give context",
+          "whyImportant": "Location indicators reduce confusion for people with cognitive disabilities",
+          "subsection": "Breadcrumbs"
+        },
+        {
+          "id": "nav-002",
+          "title": "Skip Navigation",
+          "wcagCode": "WCAG 2.1 - 2.4.1",
+          "tags": ["Keyboard", "Efficiency"],
+          "description": "Provide a way to skip repetitive navigation.",
+          "goal": "Keyboard users can jump to main content",
+          "whatToDo": "Add a skip link at the top of the page",
+          "whyImportant": "Saves time for keyboard and screen reader users",
+          "subsection": "Menus"
+        },
+        {
+          "id": "nav-003",
+          "title": "Multiple Navigation Methods",
+          "wcagCode": "WCAG 2.1 - 2.4.5",
+          "tags": ["Findability", "Options"],
+          "description": "Provide multiple ways to locate content.",
+          "goal": "Users can find content in different ways",
+          "whatToDo": "Offer navigation menu, search, sitemap, etc.",
+          "whyImportant": "Different users prefer different navigation methods",
+          "subsection": "Search"
+        },
+        {
+          "id": "nav-004",
+          "title": "Descriptive Headings",
+          "wcagCode": "WCAG 2.1 - 2.4.6",
+          "tags": ["Clarity", "Scannability"],
+          "description": "Headings should clearly describe their content.",
+          "goal": "Users quickly understand section topics",
+          "whatToDo": "Use clear, descriptive heading text",
+          "whyImportant": "Helps users scan and navigate content efficiently",
+          "subsection": "Menus"
+        },
+        {
+          "id": "nav-005",
+          "title": "Link Text Context",
+          "wcagCode": "WCAG 2.1 - 2.4.9",
+          "tags": ["Links", "Clarity"],
+          "description": "Link purpose should be clear from link text alone.",
+          "goal": "Users understand link destinations without surrounding context",
+          "whatToDo": "Make link text self-explanatory",
+          "whyImportant": "Screen reader users often navigate by links out of context",
+          "subsection": "Links"
+        },
+        {
+          "id": "nav-006",
+          "title": "Keyboard Navigation Order",
+          "wcagCode": "WCAG 2.1 - 2.4.3",
+          "tags": ["Keyboard", "Logic"],
+          "description": "Keyboard focus order should be logical.",
+          "goal": "Keyboard navigation follows visual layout",
+          "whatToDo": "Ensure tab order matches reading order",
+          "whyImportant": "Prevents confusion for keyboard users",
+          "subsection": "Menus"
+        },
+        {
+          "id": "nav-007",
+          "title": "Page Titles",
+          "wcagCode": "WCAG 2.1 - 2.4.2",
+          "tags": ["Context", "Orientation"],
+          "description": "Pages must have descriptive titles.",
+          "goal": "Users understand page purpose and context",
+          "whatToDo": "Provide unique, descriptive page titles",
+          "whyImportant": "First thing screen readers announce on page load",
+          "subsection": "Breadcrumbs"
+        },
+        {
+          "id": "nav-008",
+          "title": "Focus Management",
+          "wcagCode": "WCAG 2.1 - 2.4.3",
+          "tags": ["Keyboard", "Modals"],
+          "description": "Focus should be properly managed in dynamic content.",
+          "goal": "Keyboard users don't lose their place",
+          "whatToDo": "Move focus appropriately when content changes",
+          "whyImportant": "Essential for modal dialogs and dynamic updates",
+          "subsection": "Menus"
+        },
+        {
+          "id": "nav-009",
+          "title": "Sitemap Availability",
+          "wcagCode": "WCAG 2.1 - 2.4.5",
+          "tags": ["Findability", "Structure"],
+          "description": "Provide a sitemap or table of contents.",
+          "goal": "Users can see complete site structure",
+          "whatToDo": "Create accessible sitemap or site index",
+          "whyImportant": "Helps users understand site organization",
+          "subsection": "Search"
+        },
+        {
+          "id": "nav-010",
+          "title": "Search Functionality",
+          "wcagCode": "WCAG 2.1 - 2.4.5",
+          "tags": ["Search", "Findability"],
+          "description": "Provide search functionality for large sites.",
+          "goal": "Users can quickly find specific content",
+          "whatToDo": "Implement accessible search with clear results",
+          "whyImportant": "Critical for users who can't navigate complex menus",
+          "subsection": "Search"
+        }
+      ]
+    },
+    {
+      "id": "user_input",
+      "name": "User Input",
+      "icon": "✍️",
+      "subsections": ["Forms", "Buttons", "Input Fields", "Validation"],
+      "items": [
+        {
+          "id": "input-001",
+          "title": "Form Labels",
+          "wcagCode": "WCAG 2.1 - 3.3.2",
+          "tags": ["Forms", "Clarity"],
+          "description": "All form inputs must have visible labels.",
+          "goal": "Users understand what information to enter",
+          "whatToDo": "Provide clear, visible labels for all form fields",
+          "whyImportant": "Essential for all users to complete forms correctly",
+          "subsection": "Forms"
+        },
+        {
+          "id": "input-002",
+          "title": "Error Identification",
+          "wcagCode": "WCAG 2.1 - 3.3.1",
+          "tags": ["Validation", "Errors"],
+          "description": "Form errors must be clearly identified.",
+          "goal": "Users know which fields have errors and why",
+          "whatToDo": "Clearly identify and describe input errors",
+          "whyImportant": "Helps users fix mistakes and complete forms",
+          "subsection": "Validation"
+        },
+        {
+          "id": "input-003",
+          "title": "Error Suggestions",
+          "wcagCode": "WCAG 2.1 - 3.3.3",
+          "tags": ["Validation", "Helpful"],
+          "description": "Provide suggestions for fixing input errors.",
+          "goal": "Users receive guidance to correct errors",
+          "whatToDo": "Offer specific suggestions when errors occur",
+          "whyImportant": "Reduces frustration and form abandonment",
+          "subsection": "Validation"
+        },
+        {
+          "id": "input-004",
+          "title": "Input Purpose",
+          "wcagCode": "WCAG 2.1 - 1.3.5",
+          "tags": ["Forms", "Autocomplete"],
+          "description": "Input purpose should be programmatically identified.",
+          "goal": "Browsers can auto-fill form fields",
+          "whatToDo": "Use appropriate autocomplete attributes",
+          "whyImportant": "Helps users with cognitive disabilities complete forms",
+          "subsection": "Input Fields"
+        },
+        {
+          "id": "input-005",
+          "title": "Required Fields",
+          "wcagCode": "WCAG 2.1 - 3.3.2",
+          "tags": ["Forms", "Clarity"],
+          "description": "Required form fields must be clearly indicated.",
+          "goal": "Users know which fields are mandatory",
+          "whatToDo": "Mark required fields with clear indicators",
+          "whyImportant": "Prevents form submission errors",
+          "subsection": "Forms"
+        },
+        {
+          "id": "input-006",
+          "title": "Button Purpose",
+          "wcagCode": "WCAG 2.1 - 2.4.6",
+          "tags": ["Buttons", "Clarity"],
+          "description": "Button text should clearly describe the action.",
+          "goal": "Users understand what buttons will do",
+          "whatToDo": "Use descriptive button text like 'Submit Order' not 'Submit'",
+          "whyImportant": "Reduces errors and increases confidence",
+          "subsection": "Buttons"
+        },
+        {
+          "id": "input-007",
+          "title": "Error Prevention",
+          "wcagCode": "WCAG 2.1 - 3.3.4",
+          "tags": ["Validation", "Confirmation"],
+          "description": "Provide confirmation for important submissions.",
+          "goal": "Users can review before submitting",
+          "whatToDo": "Allow review and correction before final submission",
+          "whyImportant": "Prevents costly mistakes in important transactions",
+          "subsection": "Validation"
+        },
+        {
+          "id": "input-008",
+          "title": "Input Instructions",
+          "wcagCode": "WCAG 2.1 - 3.3.2",
+          "tags": ["Forms", "Guidance"],
+          "description": "Provide instructions for complex inputs.",
+          "goal": "Users understand how to complete fields correctly",
+          "whatToDo": "Add clear instructions and format examples",
+          "whyImportant": "Reduces errors and form abandonment",
+          "subsection": "Input Fields"
+        },
+        {
+          "id": "input-009",
+          "title": "Timeout Warning",
+          "wcagCode": "WCAG 2.1 - 2.2.1",
+          "tags": ["Time", "Control"],
+          "description": "Warn users before sessions timeout.",
+          "goal": "Users can extend time if needed",
+          "whatToDo": "Provide warning and option to extend session",
+          "whyImportant": "Helps users who need more time to complete forms",
+          "subsection": "Forms"
+        },
+        {
+          "id": "input-010",
+          "title": "Focus Visible on Inputs",
+          "wcagCode": "WCAG 2.1 - 2.4.7",
+          "tags": ["Keyboard", "Forms"],
+          "description": "Form inputs must show clear focus indicators.",
+          "goal": "Keyboard users know which field is active",
+          "whatToDo": "Ensure visible focus states on all form controls",
+          "whyImportant": "Critical for keyboard navigation of forms",
+          "subsection": "Input Fields"
+        }
+      ]
+    },
+    {
+      "id": "ai_interaction",
+      "name": "AI Interaction",
+      "icon": "🤖",
+      "subsections": ["Chat", "Prompts", "Responses", "Feedback"],
+      "items": [
+        {
+          "id": "ai-001",
+          "title": "AI Output Identification",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Transparency", "Trust"],
+          "description": "Clearly identify AI-generated content.",
+          "goal": "Users know when content is AI-generated",
+          "whatToDo": "Label AI responses and distinguish from human content",
+          "whyImportant": "Builds trust and helps users evaluate information",
+          "subsection": "Responses"
+        },
+        {
+          "id": "ai-002",
+          "title": "Prompt Clarity",
+          "wcagCode": "WCAG 2.1 - 3.3.2",
+          "tags": ["Guidance", "Instructions"],
+          "description": "Provide clear guidance for AI prompts.",
+          "goal": "Users understand how to interact with AI",
+          "whatToDo": "Offer examples and instructions for effective prompts",
+          "whyImportant": "Helps all users get better AI results",
+          "subsection": "Prompts"
+        },
+        {
+          "id": "ai-003",
+          "title": "AI Error Messages",
+          "wcagCode": "WCAG 2.1 - 3.3.1",
+          "tags": ["Errors", "Recovery"],
+          "description": "AI errors should be clearly communicated.",
+          "goal": "Users understand what went wrong",
+          "whatToDo": "Provide clear error messages and recovery options",
+          "whyImportant": "Prevents user frustration and confusion",
+          "subsection": "Responses"
+        },
+        {
+          "id": "ai-004",
+          "title": "Response Time Indication",
+          "wcagCode": "WCAG 2.1 - 4.1.3",
+          "tags": ["Feedback", "Status"],
+          "description": "Indicate when AI is processing requests.",
+          "goal": "Users know the system is working",
+          "whatToDo": "Show loading indicators during AI processing",
+          "whyImportant": "Manages expectations and reduces anxiety",
+          "subsection": "Feedback"
+        },
+        {
+          "id": "ai-005",
+          "title": "Alternative to AI",
+          "wcagCode": "WCAG 2.1 - 1.1.1",
+          "tags": ["Options", "Alternatives"],
+          "description": "Provide non-AI alternatives when possible.",
+          "goal": "Users can complete tasks without AI if preferred",
+          "whatToDo": "Offer traditional interaction methods alongside AI",
+          "whyImportant": "Some users may not trust or understand AI",
+          "subsection": "Chat"
+        },
+        {
+          "id": "ai-006",
+          "title": "AI Response Length",
+          "wcagCode": "WCAG 2.1 - 2.2.4",
+          "tags": ["Comprehension", "Control"],
+          "description": "Allow users to control AI response length.",
+          "goal": "Users get appropriately detailed responses",
+          "whatToDo": "Provide options for brief or detailed answers",
+          "whyImportant": "Helps users with cognitive disabilities",
+          "subsection": "Responses"
+        },
+        {
+          "id": "ai-007",
+          "title": "Conversation History",
+          "wcagCode": "WCAG 2.1 - 3.2.4",
+          "tags": ["Context", "Memory"],
+          "description": "Maintain accessible conversation history.",
+          "goal": "Users can review previous interactions",
+          "whatToDo": "Provide scrollable, searchable chat history",
+          "whyImportant": "Helps users with memory impairments",
+          "subsection": "Chat"
+        },
+        {
+          "id": "ai-008",
+          "title": "Stop AI Generation",
+          "wcagCode": "WCAG 2.1 - 2.2.2",
+          "tags": ["Control", "Interruption"],
+          "description": "Allow users to stop AI generation.",
+          "goal": "Users can interrupt long AI responses",
+          "whatToDo": "Provide stop button during generation",
+          "whyImportant": "Gives users control over their experience",
+          "subsection": "Responses"
+        },
+        {
+          "id": "ai-009",
+          "title": "Regenerate Options",
+          "wcagCode": "WCAG 2.1 - 3.3.4",
+          "tags": ["Flexibility", "Recovery"],
+          "description": "Allow users to regenerate AI responses.",
+          "goal": "Users can try again if unsatisfied",
+          "whatToDo": "Provide regenerate or refine options",
+          "whyImportant": "Improves user satisfaction and outcomes",
+          "subsection": "Feedback"
+        },
+        {
+          "id": "ai-010",
+          "title": "AI Limitations Notice",
+          "wcagCode": "WCAG 2.1 - 3.3.2",
+          "tags": ["Transparency", "Expectations"],
+          "description": "Communicate AI capabilities and limitations.",
+          "goal": "Users have realistic expectations",
+          "whatToDo": "Clearly state what the AI can and cannot do",
+          "whyImportant": "Prevents frustration from unrealistic expectations",
+          "subsection": "Prompts"
+        }
+      ]
+    },
+    {
+      "id": "data_manipulation",
+      "name": "Data Manipulation",
+      "icon": "📊",
+      "subsections": ["Tables", "Charts", "Filters", "Export"],
+      "items": [
+        {
+          "id": "data-001",
+          "title": "Table Headers",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Tables", "Structure"],
+          "description": "Data tables must have proper header cells.",
+          "goal": "Screen readers announce cell relationships",
+          "whatToDo": "Use proper th and scope attributes",
+          "whyImportant": "Essential for understanding table data",
+          "subsection": "Tables"
+        },
+        {
+          "id": "data-002",
+          "title": "Chart Text Alternatives",
+          "wcagCode": "WCAG 2.1 - 1.1.1",
+          "tags": ["Charts", "Alternatives"],
+          "description": "Charts must have text alternatives.",
+          "goal": "Blind users access chart data",
+          "whatToDo": "Provide data tables or detailed descriptions",
+          "whyImportant": "Charts are inaccessible to screen readers alone",
+          "subsection": "Charts"
+        },
+        {
+          "id": "data-003",
+          "title": "Filter Controls",
+          "wcagCode": "WCAG 2.1 - 4.1.2",
+          "tags": ["Filters", "Controls"],
+          "description": "Filter controls must be keyboard accessible.",
+          "goal": "All users can filter data",
+          "whatToDo": "Ensure filters work with keyboard and screen readers",
+          "whyImportant": "Filtering is core functionality that must be accessible",
+          "subsection": "Filters"
+        },
+        {
+          "id": "data-004",
+          "title": "Sort Indication",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Tables", "Status"],
+          "description": "Sort order must be clearly indicated.",
+          "goal": "Users understand how data is sorted",
+          "whatToDo": "Show visual and programmatic sort indicators",
+          "whyImportant": "Helps users understand data organization",
+          "subsection": "Tables"
+        },
+        {
+          "id": "data-005",
+          "title": "Export Accessibility",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Export", "Formats"],
+          "description": "Exported data must be accessible.",
+          "goal": "Users can access exported files",
+          "whatToDo": "Export to accessible formats like CSV, XLSX",
+          "whyImportant": "Users need to use data outside the interface",
+          "subsection": "Export"
+        },
+        {
+          "id": "data-006",
+          "title": "Complex Table Navigation",
+          "wcagCode": "WCAG 2.1 - 2.4.3",
+          "tags": ["Tables", "Keyboard"],
+          "description": "Complex tables should support keyboard navigation.",
+          "goal": "Users can navigate multi-level tables",
+          "whatToDo": "Implement arrow key navigation for data tables",
+          "whyImportant": "Makes large datasets accessible to keyboard users",
+          "subsection": "Tables"
+        },
+        {
+          "id": "data-007",
+          "title": "Data Visualization Patterns",
+          "wcagCode": "WCAG 2.1 - 1.4.1",
+          "tags": ["Charts", "Color"],
+          "description": "Use patterns in addition to color in charts.",
+          "goal": "Color blind users can distinguish data series",
+          "whatToDo": "Use patterns, shapes, or textures along with color",
+          "whyImportant": "Color alone is insufficient for some users",
+          "subsection": "Charts"
+        },
+        {
+          "id": "data-008",
+          "title": "Filter Status Announcement",
+          "wcagCode": "WCAG 2.1 - 4.1.3",
+          "tags": ["Filters", "Feedback"],
+          "description": "Announce when filters are applied.",
+          "goal": "Screen reader users know filters are active",
+          "whatToDo": "Use ARIA live regions to announce filter changes",
+          "whyImportant": "Provides feedback for screen reader users",
+          "subsection": "Filters"
+        },
+        {
+          "id": "data-009",
+          "title": "Pagination Controls",
+          "wcagCode": "WCAG 2.1 - 2.4.3",
+          "tags": ["Tables", "Navigation"],
+          "description": "Pagination must be keyboard accessible.",
+          "goal": "Users can navigate through data pages",
+          "whatToDo": "Ensure pagination controls work with keyboard",
+          "whyImportant": "Essential for accessing all data",
+          "subsection": "Tables"
+        },
+        {
+          "id": "data-010",
+          "title": "Data Summary",
+          "wcagCode": "WCAG 2.1 - 1.3.1",
+          "tags": ["Tables", "Context"],
+          "description": "Provide summary information for complex data.",
+          "goal": "Users understand data scope and purpose",
+          "whatToDo": "Add captions and summaries to data tables",
+          "whyImportant": "Provides context for understanding data",
+          "subsection": "Tables"
+        }
+      ]
+    },
+    {
+      "id": "system_feedback",
+      "name": "System Feedback",
+      "icon": "💬",
+      "subsections": ["Notifications", "Errors", "Success", "Progress"],
+      "items": [
+        {
+          "id": "feed-001",
+          "title": "Status Messages",
+          "wcagCode": "WCAG 2.1 - 4.1.3",
+          "tags": ["Feedback", "ARIA"],
+          "description": "Status messages must be announced to screen readers.",
+          "goal": "Screen reader users receive status updates",
+          "whatToDo": "Use ARIA live regions for status messages",
+          "whyImportant": "Critical for non-visual feedback",
+          "subsection": "Notifications"
+        },
+        {
+          "id": "feed-002",
+          "title": "Error Message Clarity",
+          "wcagCode": "WCAG 2.1 - 3.3.1",
+          "tags": ["Errors", "Clarity"],
+          "description": "Error messages must be clear and specific.",
+          "goal": "Users understand what went wrong",
+          "whatToDo": "Provide specific, actionable error messages",
+          "whyImportant": "Helps users recover from errors quickly",
+          "subsection": "Errors"
+        },
+        {
+          "id": "feed-003",
+          "title": "Success Confirmation",
+          "wcagCode": "WCAG 2.1 - 3.3.1",
+          "tags": ["Success", "Feedback"],
+          "description": "Confirm successful actions to users.",
+          "goal": "Users know their action succeeded",
+          "whatToDo": "Show clear success messages after actions",
+          "whyImportant": "Provides confidence and closure",
+          "subsection": "Success"
+        },
+        {
+          "id": "feed-004",
+          "title": "Progress Indicators",
+          "wcagCode": "WCAG 2.1 - 4.1.3",
+          "tags": ["Progress", "Status"],
+          "description": "Show progress for long-running operations.",
+          "goal": "Users know system is working",
+          "whatToDo": "Display progress bars or loading indicators",
+          "whyImportant": "Manages user expectations during delays",
+          "subsection": "Progress"
+        },
+        {
+          "id": "feed-005",
+          "title": "Dismissible Messages",
+          "wcagCode": "WCAG 2.1 - 2.2.1",
+          "tags": ["Notifications", "Control"],
+          "description": "Users should be able to dismiss notifications.",
+          "goal": "Users control notification visibility",
+          "whatToDo": "Provide close buttons on notifications",
+          "whyImportant": "Prevents notifications from blocking content",
+          "subsection": "Notifications"
+        },
+        {
+          "id": "feed-006",
+          "title": "Alert Priority",
+          "wcagCode": "WCAG 2.1 - 4.1.3",
+          "tags": ["Notifications", "ARIA"],
+          "description": "Use appropriate ARIA roles for alerts.",
+          "goal": "Screen readers announce alerts appropriately",
+          "whatToDo": "Use role='alert' for important messages",
+          "whyImportant": "Ensures critical messages are heard immediately",
+          "subsection": "Notifications"
+        },
+        {
+          "id": "feed-007",
+          "title": "Loading State Communication",
+          "wcagCode": "WCAG 2.1 - 4.1.3",
+          "tags": ["Progress", "Status"],
+          "description": "Communicate loading states to assistive tech.",
+          "goal": "Screen reader users know content is loading",
+          "whatToDo": "Use aria-busy and loading indicators",
+          "whyImportant": "Prevents confusion during content updates",
+          "subsection": "Progress"
+        },
+        {
+          "id": "feed-008",
+          "title": "Error Recovery Guidance",
+          "wcagCode": "WCAG 2.1 - 3.3.3",
+          "tags": ["Errors", "Guidance"],
+          "description": "Provide guidance to recover from errors.",
+          "goal": "Users know how to fix problems",
+          "whatToDo": "Offer specific suggestions for error resolution",
+          "whyImportant": "Reduces user frustration and support requests",
+          "subsection": "Errors"
+        },
+        {
+          "id": "feed-009",
+          "title": "Timeout Notifications",
+          "wcagCode": "WCAG 2.1 - 2.2.1",
+          "tags": ["Time", "Warnings"],
+          "description": "Warn users before timeout occurs.",
+          "goal": "Users can extend time or save work",
+          "whatToDo": "Provide advance warning of timeouts",
+          "whyImportant": "Prevents data loss and frustration",
+          "subsection": "Notifications"
+        },
+        {
+          "id": "feed-010",
+          "title": "Success Message Persistence",
+          "wcagCode": "WCAG 2.1 - 2.2.3",
+          "tags": ["Success", "Timing"],
+          "description": "Success messages should persist or be retrievable.",
+          "goal": "Users can review success confirmations",
+          "whatToDo": "Keep messages visible long enough or allow review",
+          "whyImportant": "Some users need more time to read messages",
+          "subsection": "Success"
+        }
+      ]
+    }
+  ]
+}
