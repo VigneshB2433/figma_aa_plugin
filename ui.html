@@ -28,6 +28,13 @@
         flex-direction: column;
       }
 
+
+      #section-detail-page{
+
+        overflow: auto;
+
+      }
+
       /* Header - always visible at top */
       .header {
         display: flex;
@@ -37,7 +44,11 @@
         background: #fff;
         flex-shrink: 0;
         min-height: 48px;
+        position: sticky;
+        top:0;
+        z-index: 200;
       }
+
       .back-btn {
         background: none;
         border: none;
@@ -64,6 +75,11 @@
         border-bottom: 1px solid #e5e5e5;
         background: #fafafa;
         flex-shrink: 0;
+        position: sticky;
+        top: 66px;
+        z-index: 150;
+       
+       
       }
       .breadcrumb-link {
         color: #0066cc;
@@ -227,7 +243,7 @@
         flex: 1;
         min-height: 0;
         padding-top: 8px;
-        overflow-y: scroll;
+       
       }
 
       .checklist-card {
@@ -678,9 +694,7 @@
               Low
             </div>
           </div>
-          <div class="severity-controls">
-            <div></div>
-          </div>
+          
           <div id="all-violations-list" class="checklist-list"></div>
         </div>
         <!-- Sticky footer for All Violations page: View/Hide all -->
